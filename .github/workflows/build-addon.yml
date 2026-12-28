@@ -1,0 +1,89 @@
+name: Build skin.KODIrecTV Addon
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-addon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          # No external deps needed for zip creation
+
+      - name: Create addon zip
+        run: |
+          cd /Users/ksnyder_1/Documents/code/skin.KODIrecTV
+          # Create the addon zip with all files
+          python3 << 'PYEOF'
+import zipfile
+import os
+
+zip_path = '/tmp/skin.kodirectv_ci.zip'
+with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zf:
+    # Addon essential files
+    essential = ['addon.xml', 'LICENSE.txt']
+    for name in essential:
+        if os.path.exists(name):
+            zf.write(name, name)
+    
+    # Add colors directory
+    if os.path.isdir('colors'):
+        for root, dirs, files in os.walk('colors'):
+            dirs[:] = [d for d in dirs if d != '.git']
+            for file in files:
+                filepath = os.path.join(root, file)
+                arcname = os.path.relpath(filepath, '.')
+                zf.write(filepath, arcname)
+    
+    # Add XML files
+    if os.path.isdir('xml'):
+        for root, dirs, files in os.walk('xml'):
+            dirs[:] = [d for d in dirs if d != '.git']
+            for file in files:
+                filepath = os.path.join(root, file)
+                arcname = os.path.relpath(filepath, '.')
+                zf.write(filepath, arcname)
+    
+    # Add resources
+    if os.path.isdir('resources'):
+        for root, dirs, files in os.walk('resources'):
+            dirs[:] = [d for d in dirs if d != '.git']
+            for file in files:
+                filepath = os.path.join(root, file)
+                arcname = os.path.relpath(filepath, '.')
+                zf.write(filepath, arcname)
+    
+    # Add language files
+    if os.path.isdir('language'):
+        for root, dirs, files in os.walk('language'):
+            dirs[:] = [d for d in dirs if d != '.git']
+            for file in files:
+                filepath = os.path.join(root, file)
+                arcname = os.path.relpath(filepath, '.')
+                zf.write(filepath, arcname)
+
+print("CI zip created successfully")
+PYEOF
+          # Get the zip size and upload as artifact
+          zip_size=$(wc -c < /tmp/skin.kodirectv_ci.zip)
+          echo "Zip size: $zip_size bytes"
+
+      - name: Upload addon zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: skin.kodirectv-addon
+          path: /tmp/skin.kodirectv_ci.zip
+          retention-days: 1

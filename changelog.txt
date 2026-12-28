@@ -1,4 +1,7 @@
-﻿﻿[B]0.0.1[/B]
+﻿[B]0.2.3[/B]
+• Version bump and era color schemes added
+
+[B]0.0.1[/B]
 • Initial commit - initial work so far
 
 [B]0.0.0[/B]

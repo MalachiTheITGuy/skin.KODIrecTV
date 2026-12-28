@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+	<color name="primary_background">FFD6D9DE</color>
+	<color name="secondary_background">999AA3AD</color>
+	<color name="dialog_tint">FFEDEFF2</color>
+	<color name="button_focus">FF0F8FD8</color>
+	<color name="selected">FFB88600</color>
+</colors>

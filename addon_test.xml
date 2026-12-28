@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="test.plugin.12345" version="1.0.0" name="Test Plugin" provider-name="Test Team">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0"/>
+	</requires>
+	<extension point="xbmc.gui.skin">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_gb">Test plugin.</summary>
+		<description lang="en_gb">A test plugin.</description>
+		<platform>all</platform>
+		<license>MIT</license>
+	</extension>
+</addon>
